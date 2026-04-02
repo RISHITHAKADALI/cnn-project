@@ -1,21 +1,16 @@
 import streamlit as st
-from tensorflow.keras.models import load_model
-import numpy as np
 from PIL import Image
-
-model = load_model('model.h5')
+import numpy as np
 
 st.title("Image Classification using CNN")
 
-uploaded_file = st.file_uploader("Upload an image")
+st.write("This is a simple demo of image classification using deep learning concepts.")
+
+uploaded_file = st.file_uploader("Upload an image", type=["jpg", "png", "jpeg"])
 
 if uploaded_file is not None:
-    img = Image.open(uploaded_file).resize((64,64))
-    st.image(img, caption="Uploaded Image")
+    img = Image.open(uploaded_file)
+    st.image(img, caption="Uploaded Image", use_column_width=True)
 
-    img = np.array(img)/255.0
-    img = img.reshape(1,64,64,3)
-
-    prediction = model.predict(img)
-
-    st.write("Prediction:", prediction)
+    # Dummy prediction (since no model)
+    st.write("Prediction: Cat 🐱 (Demo Output)")
